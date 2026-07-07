@@ -1,0 +1,36 @@
+# Sensitive user data (Claude Code session files)
+.container-home/
+
+# Vagrant development environment
+.vagrant/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Virtual environments
+venv/
+env/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Generated GQD structure files (scripts/generate_GQD_structures.py)
+GQD_structures/
+newGQD/
+
+# Prediction pipeline output directories (<sid>_<metal>/)
+*_Pd/
+*_Pt/
+*_Rh/
+*_Ir/
+
+# Training script outputs (scripts/train/main.py, evaluate.py, plots.py)
+losses.pdf
+parity_by_metal.pdf
+parity_by_metal.png
+test.png
+error_distribution.pdf
