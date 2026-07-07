@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GQD-AdsNet — Manual</title>
+<style>
+  :root{
+    --bg:#faf7f2;
+    --surface:#ffffff;
+    --surface-alt:#f3eefb;
+    --sidebar-bg:#f6f1fc;
+    --text:#3a3548;
+    --text-soft:#726c85;
+    --heading:#4a3f6b;
+    --blue:#b7dcec;
+    --blue-dark:#5f9ab8;
+    --lavender:#d8c9f2;
+    --lavender-dark:#8f6fc9;
+    --mint:#bfe9da;
+    --mint-dark:#4fa98a;
+    --peach:#f6dcc0;
+    --peach-dark:#dd9a55;
+    --pink:#f4cbda;
+    --pink-dark:#c9709a;
+    --border:#e7e0f5;
+    --code-bg:#332f49;
+    --code-text:#e7e1fa;
+    --code-accent:#c9b6f5;
+    --shadow: 0 4px 18px rgba(90, 70, 140, 0.08);
+    --radius: 16px;
+    --sidebar-w: 290px;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height:1.65;
+  }
+
+  /* ---------- layout ---------- */
+  .layout{ display:flex; min-height:100vh; }
+
+  .sidebar{
+    width: var(--sidebar-w);
+    flex-shrink:0;
+    background: var(--sidebar-bg);
+    border-right:1px solid var(--border);
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow-y:auto;
+    padding: 28px 0 40px;
+  }
+
+  .brand{
+    padding: 0 24px 20px;
+    border-bottom:1px solid var(--border);
+    margin-bottom:18px;
+  }
+  .brand-title{
+    font-size:1.15rem;
+    font-weight:700;
+    color:var(--heading);
+    letter-spacing:.2px;
+  }
+  .brand-sub{
+    font-size:.78rem;
+    color:var(--text-soft);
+    margin-top:4px;
+  }
+  .brand-pill{
+    display:inline-block;
+    margin-top:10px;
+    font-size:.68rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    padding:3px 10px;
+    border-radius:999px;
+    background:var(--mint);
+    color:#215c49;
+  }
+
+  nav.toc .group-label{
+    font-size:.68rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--text-soft);
+    padding:14px 24px 6px;
+    font-weight:700;
+  }
+  nav.toc a{
+    display:block;
+    padding:7px 24px;
+    color:var(--text);
+    text-decoration:none;
+    font-size:.9rem;
+    border-left:3px solid transparent;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  nav.toc a:hover{ background:var(--surface-alt); }
+  nav.toc a.active{
+    border-left-color: var(--lavender-dark);
+    background: var(--surface);
+    color: var(--lavender-dark);
+    font-weight:600;
+  }
+
+  main{
+    flex:1;
+    min-width:0;
+    padding: 48px 6vw 100px;
+    max-width: 980px;
+  }
+
+  section{ scroll-margin-top: 24px; margin-bottom:64px; }
+  section:first-of-type{ margin-top:0; }
+
+  h1{ font-size:2.3rem; color:var(--heading); margin:0 0 6px; }
+  h2{
+    font-size:1.55rem; color:var(--heading);
+    margin: 0 0 18px;
+    padding-bottom:10px;
+    border-bottom: 2px solid var(--border);
+    display:flex; align-items:center; gap:10px;
+  }
+  h2 .tag{
+    font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em;
+    padding:3px 9px; border-radius:999px; color:#fff; flex-shrink:0;
+  }
+  h3{ font-size:1.1rem; color:var(--heading); margin: 28px 0 10px; }
+  p{ margin: 0 0 14px; }
+  a{ color:var(--lavender-dark); }
+  .lede{ font-size:1.08rem; color:var(--text-soft); max-width:760px; }
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px 26px;
+    box-shadow: var(--shadow);
+    margin-bottom:20px;
+  }
+  .card.soft{ background:var(--surface-alt); }
+
+  .grid{ display:grid; gap:18px; }
+  .grid.cols-2{ grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); }
+  .grid.cols-3{ grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); }
+
+  .pill-row{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+  .pill{
+    font-size:.78rem; font-weight:600; padding:5px 13px; border-radius:999px;
+    background:var(--blue); color:#204a5c;
+  }
+  .pill.lav{ background:var(--lavender); color:#4a2f80; }
+  .pill.mint{ background:var(--mint); color:#215c49; }
+  .pill.peach{ background:var(--peach); color:#7a4713; }
+  .pill.pink{ background:var(--pink); color:#7a2d4d; }
+
+  figure{ margin:22px 0; text-align:center; }
+  figure img{ max-width:100%; border-radius:var(--radius); border:1px solid var(--border); background:#fff; }
+  figcaption{ font-size:.85rem; color:var(--text-soft); margin-top:10px; }
+
+  table{ width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:.92rem; }
+  thead th{
+    text-align:left; background:var(--surface-alt); color:var(--heading);
+    padding:10px 14px; font-size:.78rem; text-transform:uppercase; letter-spacing:.04em;
+  }
+  tbody td{ padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+  tbody tr:last-child td{ border-bottom:none; }
+  code{
+    font-family: "SF Mono", "JetBrains Mono", Consolas, Menlo, monospace;
+    background: var(--surface-alt);
+    color:#5a3f9c;
+    padding:2px 6px;
+    border-radius:6px;
+    font-size:.87em;
+  }
+  pre{
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding:18px 20px;
+    border-radius:14px;
+    overflow-x:auto;
+    font-size:.85rem;
+    line-height:1.55;
+    margin:16px 0;
+  }
+  pre code{ background:none; color:inherit; padding:0; font-size:1em; }
+  .comment{ color:#a89bd6; }
+  .accent{ color: var(--code-accent); }
+
+  .note{
+    border-radius:var(--radius);
+    padding:16px 20px;
+    margin:18px 0;
+    border-left:5px solid var(--blue-dark);
+    background: #eef7fb;
+    font-size:.93rem;
+  }
+  .note.warn{ border-left-color:var(--peach-dark); background:#fdf4e9; }
+  .note.tip{ border-left-color:var(--mint-dark); background:#eefaf5; }
+  .note strong{ color:var(--heading); }
+
+  .steps{ counter-reset:step; list-style:none; padding:0; margin:20px 0; }
+  .steps li{
+    counter-increment:step;
+    position:relative;
+    padding:4px 0 4px 46px;
+    margin-bottom:18px;
+  }
+  .steps li::before{
+    content:counter(step);
+    position:absolute; left:0; top:0;
+    width:32px; height:32px; border-radius:50%;
+    background: var(--lavender);
+    color:#4a2f80;
+    font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+    font-size:.9rem;
+  }
+
+  .tree{
+    font-family:"SF Mono", Consolas, Menlo, monospace;
+    background: var(--surface-alt);
+    border-radius: var(--radius);
+    padding:18px 22px;
+    font-size:.86rem;
+    line-height:1.75;
+    overflow-x:auto;
+  }
+  .tree .dir{ color:var(--lavender-dark); font-weight:700; }
+  .tree .file{ color:var(--text); }
+  .tree .comment{ color:var(--text-soft); font-style:italic; }
+
+  .svg-wrap{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow: var(--shadow);
+    margin:20px 0;
+    overflow-x:auto;
+  }
+  .svg-wrap svg{ display:block; margin:0 auto; max-width:100%; height:auto; }
+
+  .legend{ display:flex; flex-wrap:wrap; gap:16px; margin-top:14px; font-size:.85rem; color:var(--text-soft); }
+  .legend span.dot{ display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+
+  .faq dt{ font-weight:700; color:var(--heading); margin-top:16px; }
+  .faq dd{ margin:6px 0 0; color:var(--text-soft); }
+
+  .glossary dt{ font-weight:700; color:var(--heading); }
+  .glossary dd{ margin:2px 0 14px; }
+
+  footer{
+    text-align:center; color:var(--text-soft); font-size:.85rem;
+    padding: 30px 0 10px;
+  }
+
+  /* mobile */
+  .menu-btn{
+    display:none;
+    position:fixed; top:14px; left:14px; z-index:60;
+    background:var(--lavender-dark); color:#fff; border:none;
+    width:42px; height:42px; border-radius:12px; font-size:1.2rem;
+    box-shadow:var(--shadow); cursor:pointer;
+  }
+  .backtop{
+    position:fixed; right:22px; bottom:26px;
+    width:44px; height:44px; border-radius:50%;
+    background:var(--lavender-dark); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    text-decoration:none; font-size:1.1rem; box-shadow:var(--shadow);
+    z-index:40;
+  }
+  .backtop:hover{ background:var(--heading); }
+
+  @media (max-width: 900px){
+    .sidebar{
+      position:fixed; z-index:50; left:0; top:0;
+      transform: translateX(-105%);
+      transition: transform .25s ease;
+      width: 82vw; max-width:320px;
+      box-shadow: 12px 0 30px rgba(0,0,0,.12);
+    }
+    .sidebar.open{ transform: translateX(0); }
+    .menu-btn{ display:block; }
+    main{ padding-top:80px; }
+  }
+</style>
+</head>
+<body>
+
+<button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">&#9776;</button>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-title">GQD-AdsNet</div>
+      <div class="brand-sub">Full Manual &amp; Developer Reference</div>
+      <span class="brand-pill">extends README.md</span>
+    </div>
+    <nav class="toc" id="toc">
+      <div class="group-label">Getting Started</div>
+      <a href="#overview">Overview</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#installation">Installation</a>
+      <a href="#quickstart">Quick Start</a>
+
+      <div class="group-label">Configuration &amp; Pipeline</div>
+      <a href="#configuration">Configuration (config.py)</a>
+      <a href="#step1">Step 1 — Site Generation</a>
+      <a href="#node-features">Node Features</a>
+      <a href="#step2">Step 2 — Prediction</a>
+      <a href="#step3">Step 3 — Energy Map</a>
+      <a href="#metals">Metal Properties</a>
+
+      <div class="group-label">The Model</div>
+      <a href="#architecture">GNN Architecture</a>
+      <a href="#training">Training Pipeline</a>
+
+      <div class="group-label">Extras</div>
+      <a href="#structure-generator">GQD Structure Generator</a>
+      <a href="#data-folder">Data Folder</a>
+      <a href="#results">Results &amp; Metrics</a>
+
+      <div class="group-label">Reference</div>
+      <a href="#technical-notes">Technical Notes</a>
+      <a href="#troubleshooting">Troubleshooting / FAQ</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#citation">Citation &amp; License</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <!-- ============ OVERVIEW ============ -->
+    <section id="overview">
+      <h1>GQD-AdsNet Manual</h1>
+      <p class="lede">A complete, visual companion to <code>README.md</code> — configuration reference, pipeline walkthroughs, architecture diagrams, and internal implementation notes for the GQD-AdsNet graph neural network.</p>
+
+      <div class="card">
+        <p><strong>GQD-AdsNet</strong> is a Graph Neural Network (GNN) framework that predicts transition-metal adsorption energies on graphene quantum dots (GQDs) directly from atomic structure, replacing costly Density Functional Theory (DFT) calculations while keeping chemical accuracy — at roughly a <strong>10⁶× speed-up</strong> at inference time.</p>
+        <p>It is trained on DFT-calculated adsorption energies for four transition metals — <strong>Pd, Pt, Rh, Ir</strong> — on all high-symmetry adsorption sites (top, bridge, hollow) of six graphene quantum dot shapes.</p>
+        <div class="pill-row">
+          <span class="pill">Pd · Pt · Rh · Ir</span>
+          <span class="pill lav">Top / Bridge / Hollow sites</span>
+          <span class="pill mint">PyTorch Geometric</span>
+          <span class="pill peach">ASE structure I/O</span>
+        </div>
+      </div>
+
+      <figure>
+        <img src="../figures/conceptual_figure.svg" alt="Conceptual figure of GQD-AdsNet">
+        <figcaption>Conceptual overview — from DFT-scale adsorption chemistry to GNN-scale rapid screening.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section id="how-it-works">
+      <h2><span class="tag" style="background:var(--blue-dark)">Concept</span>How It Works</h2>
+      <p>At a high level, the whole prediction pipeline is a five-stage conversion from "a bare quantum dot" to "an energy map":</p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 1120 190" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+              <path d="M0,0 L10,5 L0,10 Z" fill="#8f6fc9"/>
+            </marker>
+          </defs>
+          <!-- boxes -->
+          <g font-family="inherit">
+            <!-- box template repeated -->
+            <g>
+              <rect x="10" y="45" width="190" height="100" rx="16" fill="#b7dcec" />
+              <text x="105" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="#204a5c">Structure File</text>
+              <text x="105" y="108" text-anchor="middle" font-size="11.5" fill="#204a5c">POSCAR / CIF / XYZ</text>
+              <text x="105" y="124" text-anchor="middle" font-size="11.5" fill="#204a5c">(ASE-readable)</text>
+            </g>
+            <g>
+              <rect x="230" y="45" width="190" height="100" rx="16" fill="#d8c9f2" />
+              <text x="325" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#4a2f80">Site Enumeration</text>
+              <text x="325" y="102" text-anchor="middle" font-size="11.5" fill="#4a2f80">top · bridge · hollow</text>
+              <text x="325" y="120" text-anchor="middle" font-size="11.5" fill="#4a2f80">generate_all_ads_sites.py</text>
+            </g>
+            <g>
+              <rect x="450" y="45" width="190" height="100" rx="16" fill="#bfe9da" />
+              <text x="545" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#215c49">Graph Construction</text>
+              <text x="545" y="102" text-anchor="middle" font-size="11.5" fill="#215c49">7 features / node</text>
+              <text x="545" y="120" text-anchor="middle" font-size="11.5" fill="#215c49">.pt (PyG Data)</text>
+            </g>
+            <g>
+              <rect x="670" y="45" width="190" height="100" rx="16" fill="#f6dcc0" />
+              <text x="765" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#7a4713">GNN Inference</text>
+              <text x="765" y="102" text-anchor="middle" font-size="11.5" fill="#7a4713">GCNRegressor</text>
+              <text x="765" y="120" text-anchor="middle" font-size="11.5" fill="#7a4713">predict_energies.py</text>
+            </g>
+            <g>
+              <rect x="890" y="45" width="190" height="100" rx="16" fill="#f4cbda" />
+              <text x="985" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#7a2d4d">Energy Map</text>
+              <text x="985" y="102" text-anchor="middle" font-size="11.5" fill="#7a2d4d">predictions.csv</text>
+              <text x="985" y="120" text-anchor="middle" font-size="11.5" fill="#7a2d4d">plot_map_eads.py</text>
+            </g>
+          </g>
+          <!-- arrows -->
+          <line x1="202" y1="95" x2="226" y2="95" stroke="#8f6fc9" stroke-width="2.5" marker-end="url(#arrow1)"/>
+          <line x1="422" y1="95" x2="446" y2="95" stroke="#8f6fc9" stroke-width="2.5" marker-end="url(#arrow1)"/>
+          <line x1="642" y1="95" x2="666" y2="95" stroke="#8f6fc9" stroke-width="2.5" marker-end="url(#arrow1)"/>
+          <line x1="862" y1="95" x2="886" y2="95" stroke="#8f6fc9" stroke-width="2.5" marker-end="url(#arrow1)"/>
+        </svg>
+      </div>
+
+      <p>Each stage maps to one script you run from the project root, in order — this is the same 3-step workflow described in <code>docs/USAGE.md</code>, with an optional 0th step (retraining) and an optional pre-step (generating structures) covered later in this manual.</p>
+    </section>
+
+    <!-- ============ INSTALLATION ============ -->
+    <section id="installation">
+      <h2><span class="tag" style="background:var(--mint-dark)">Setup</span>Installation</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3 style="margin-top:0">Requirements</h3>
+          <ul>
+            <li>Python 3.12</li>
+            <li>PyTorch (≥ 2.11)</li>
+            <li>PyTorch Geometric (≥ 2.8)</li>
+            <li>ASE (Atomic Simulation Environment)</li>
+            <li>NumPy, Pandas, Plotly</li>
+          </ul>
+        </div>
+        <div class="card soft">
+          <h3 style="margin-top:0">Two ways to install</h3>
+          <p>The repo ships both a classic <code>pip</code> path and a <code>pyproject.toml</code> + <code>uv.lock</code>, so you can also manage the environment with <a href="https://github.com/astral-sh/uv" target="_blank" rel="noopener">uv</a> if you prefer a locked, reproducible install.</p>
+        </div>
+      </div>
+
+      <pre><code><span class="comment"># Option A — classic pip / venv</span>
+git clone https://github.com/lgoncebat/GQD-AdsNet.git
+<span class="accent">cd</span> GQD-AdsNet
+
+python -m venv venv
+<span class="accent">source</span> venv/bin/activate   <span class="comment"># Windows: venv\Scripts\activate</span>
+
+pip install torch torchvision
+pip install torch-geometric
+pip install ase numpy pandas plotly
+
+<span class="comment"># Option B — uv (uses pyproject.toml / uv.lock already in the repo)</span>
+uv sync</code></pre>
+
+      <div class="note tip"><strong>Tip.</strong> If you only need to run predictions (not retrain), a GPU is optional — the bundled <code>GQD-AdsNet_model.pth</code> runs comfortably on CPU for single-structure inference.</div>
+    </section>
+
+    <!-- ============ QUICK START ============ -->
+    <section id="quickstart">
+      <h2><span class="tag" style="background:var(--peach-dark)">Fast Path</span>Quick Start</h2>
+      <p>The golden path for predicting adsorption energies on a new GQD structure, end to end:</p>
+
+      <ol class="steps">
+        <li><strong>Copy a config template.</strong>
+          <pre><code>cp examples/config_from_structure_file.py config.py</code></pre>
+          Edit <code>config.py</code>: set <code>STRUCTURE_FILE</code> to your structure (POSCAR/CONTCAR, CIF, XYZ, …) and <code>METAL_JSON</code> to the metal you want to screen.
+        </li>
+        <li><strong>Generate every adsorption-site graph.</strong>
+          <pre><code>python generate_all_ads_sites.py</code></pre>
+          Writes one <code>.pt</code> graph per top/bridge/hollow site to <code>&lt;sid&gt;_&lt;metal&gt;/graphs/</code>.
+        </li>
+        <li><strong>Predict adsorption energies.</strong>
+          <pre><code>python predict_energies.py</code></pre>
+          Writes <code>&lt;sid&gt;_&lt;metal&gt;/predictions.csv</code> with one predicted <code>E_ads</code> (eV) per site.
+        </li>
+        <li><strong>(Optional) Visualize the energy map.</strong>
+          <pre><code>python plot_map_eads.py</code></pre>
+          Writes <code>&lt;sid&gt;_&lt;metal&gt;/energy_maps/energy_map.{png,pdf}</code>.
+        </li>
+      </ol>
+
+      <div class="note">
+        <strong>Example.</strong> For <code>STRUCTURE_FILE = 'GQD_structures/pah_4_0.CONTCAR'</code> and <code>METAL_JSON = metals/Pd.json</code>, every output lands under <code>pah_4_0_Pd/</code>. Re-running with <code>Pt.json</code> instead produces a separate, non-conflicting <code>pah_4_0_Pt/</code> tree.
+      </div>
+    </section>
+
+    <!-- ============ CONFIGURATION ============ -->
+    <section id="configuration">
+      <h2><span class="tag" style="background:var(--lavender-dark)">Reference</span>Configuration — <code>config.py</code></h2>
+      <p>Every pipeline script (<code>generate_all_ads_sites.py</code>, <code>predict_energies.py</code>, <code>plot_map_eads.py</code>) imports its settings from a single <code>config.py</code> at the project root — there are no command-line flags. Three ready-made templates live in <code>examples/</code>; copy the one matching your workflow to the root as <code>config.py</code>.</p>
+
+      <h3>Variables</h3>
+      <table>
+        <thead><tr><th>Variable</th><th>Default</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>STRUCTURE_FILE</code></td><td><em>required, no default</em></td><td>Path to the GQD structure (any ASE-supported format). The filename stem becomes the system ID (<code>sid</code>) used in every output name.</td></tr>
+          <tr><td><code>METAL_JSON</code></td><td><code>metals/Pd.json</code></td><td>Which metal to screen — <code>Pd.json</code>, <code>Pt.json</code>, <code>Rh.json</code> or <code>Ir.json</code>.</td></tr>
+          <tr><td><code>CHECKPOINT_PATH</code></td><td><code>GQD-AdsNet_model.pth</code></td><td>Trained model checkpoint. Only change this if you retrained the model (see <a href="#training">Training Pipeline</a>).</td></tr>
+          <tr><td><code>OUTPUT_DIR</code></td><td><em>derived</em>: <code>&lt;sid&gt;_&lt;metal&gt;</code></td><td>Root folder for all generated files for this (structure, metal) pair.</td></tr>
+          <tr><td><code>GRAPHS_DIR</code></td><td><em>derived</em>: <code>OUTPUT_DIR/graphs</code></td><td>Where Step 1 writes <code>.pt</code> graphs; where Step 2 reads them from.</td></tr>
+          <tr><td><code>PREDICTIONS_CSV</code></td><td><em>derived</em>: <code>OUTPUT_DIR/predictions.csv</code></td><td>Step 2 output / Step 3 input.</td></tr>
+          <tr><td><code>ENERGY_MAPS_DIR</code></td><td><em>derived</em>: <code>OUTPUT_DIR/energy_maps</code></td><td>Where Step 3 writes <code>energy_map.png</code>/<code>.pdf</code>.</td></tr>
+          <tr><td><code>N</code></td><td><code>4</code></td><td>Optional helper only — number of fused benzene rings for <code>scripts/generate_GQD_structures.py</code>.</td></tr>
+          <tr><td><code>OUTDIR</code></td><td><code>'GQD_structures'</code></td><td>Optional helper only — output folder for generated structures.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Derived output tree</h3>
+      <div class="tree">
+<span class="dir">&lt;sid&gt;_&lt;metal&gt;/</span>                  <span class="comment"># e.g. pah_4_0_Pd/</span>
+├── <span class="dir">graphs/</span>                    <span class="comment"># generated by Step 1</span>
+│   ├── <span class="file">&lt;sid&gt;_&lt;metal&gt;_top_C0.pt</span>
+│   ├── <span class="file">&lt;sid&gt;_&lt;metal&gt;_bridge_2_5.pt</span>
+│   └── <span class="file">&lt;sid&gt;_&lt;metal&gt;_hollow_...pt</span>
+├── <span class="file">predictions.csv</span>            <span class="comment"># generated by Step 2</span>
+└── <span class="dir">energy_maps/</span>                <span class="comment"># generated by Step 3</span>
+    ├── <span class="file">energy_map.png</span>
+    └── <span class="file">energy_map.pdf</span>
+      </div>
+
+      <h3>Which template to copy?</h3>
+      <table>
+        <thead><tr><th>Template</th><th>Starting point</th><th>Steps to run</th></tr></thead>
+        <tbody>
+          <tr><td><code>examples/config_from_structure_file.py</code></td><td>A structure file (POSCAR/CIF/XYZ…)</td><td>1 → 2 → 3</td></tr>
+          <tr><td><code>examples/config_from_pt_files.py</code></td><td>Existing <code>.pt</code> graphs already built</td><td>2 → 3</td></tr>
+          <tr><td><code>examples/config_retrain.py</code></td><td>Retrain the model first, then predict</td><td>0, then 1 → 2 → 3</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ============ STEP 1 ============ -->
+    <section id="step1">
+      <h2><span class="tag" style="background:var(--lavender-dark)">Pipeline · Step 1</span>Site Generation — <code>generate_all_ads_sites.py</code></h2>
+      <p>Given a bare GQD structure, this script places the chosen metal atom at <em>every</em> geometrically distinct adsorption site and writes one graph per site.</p>
+
+      <h3>Adsorption site types</h3>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 500 340" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <path id="hexCell" d="M 0,-70 L 60.6,-35 L 60.6,35 L 0,70 L -60.6,35 L -60.6,-35 Z"/>
+          </defs>
+          <g fill="none" stroke="#d8c9f2" stroke-width="2">
+            <use href="#hexCell" transform="translate(250,180)"/>
+            <use href="#hexCell" transform="translate(371,180)"/>
+            <use href="#hexCell" transform="translate(129,180)"/>
+            <use href="#hexCell" transform="translate(311,75)"/>
+            <use href="#hexCell" transform="translate(311,285)"/>
+            <use href="#hexCell" transform="translate(189,75)"/>
+            <use href="#hexCell" transform="translate(189,285)"/>
+          </g>
+          <use href="#hexCell" transform="translate(250,180)" fill="#f3eefb" stroke="#8f6fc9" stroke-width="2.5"/>
+
+          <!-- carbon vertices of central ring -->
+          <g fill="#4a3548">
+            <circle cx="250" cy="110" r="5"/>
+            <circle cx="311" cy="145" r="5"/>
+            <circle cx="311" cy="215" r="5"/>
+            <circle cx="250" cy="250" r="5"/>
+            <circle cx="189" cy="215" r="5"/>
+            <circle cx="189" cy="145" r="5"/>
+          </g>
+
+          <!-- hollow marker -->
+          <use href="#hexCell" transform="translate(250,180) scale(0.18)" fill="#4fa98a"/>
+          <!-- bridge marker: diamond at edge midpoint -->
+          <rect x="273" y="120.5" width="14" height="14" fill="#dd9a55" transform="rotate(45 280.3 127.5)"/>
+          <!-- top marker: ring on vertex -->
+          <circle cx="250" cy="110" r="10" fill="none" stroke="#5f9ab8" stroke-width="3.5"/>
+
+          <!-- leader lines + labels -->
+          <line x1="250" y1="110" x2="150" y2="55" stroke="#5f9ab8" stroke-width="1.5"/>
+          <text x="60" y="52" font-size="13" font-weight="700" fill="#204a5c">top</text>
+          <text x="60" y="68" font-size="11" fill="#204a5c">on a carbon atom</text>
+
+          <line x1="280.3" y1="127.5" x2="400" y2="70" stroke="#dd9a55" stroke-width="1.5"/>
+          <text x="405" y="66" font-size="13" font-weight="700" fill="#7a4713">bridge</text>
+          <text x="405" y="82" font-size="11" fill="#7a4713">C–C bond midpoint</text>
+
+          <line x1="250" y1="180" x2="400" y2="270" stroke="#4fa98a" stroke-width="1.5"/>
+          <text x="405" y="266" font-size="13" font-weight="700" fill="#215c49">hollow</text>
+          <text x="405" y="282" font-size="11" fill="#215c49">6-ring centroid</text>
+        </svg>
+      </div>
+
+      <p>The script enumerates all three sites systematically:</p>
+      <ul>
+        <li><strong>Top</strong> — one site per carbon atom, positioned at the atom itself.</li>
+        <li><strong>Bridge</strong> — one site per C–C bond, positioned at the bond midpoint.</li>
+        <li><strong>Hollow</strong> — one site per 6-membered ring, positioned at the ring centroid, found via a depth-limited DFS ring search over the C–C bond graph.</li>
+      </ul>
+
+      <h3>Bonding is purely geometric</h3>
+      <p>Bonds are inferred from interatomic distance cutoffs, not from any bond-order data in the structure file:</p>
+      <table>
+        <thead><tr><th>Bond</th><th>Cutoff (Å)</th></tr></thead>
+        <tbody>
+          <tr><td>C–C</td><td>1.55</td></tr>
+          <tr><td>C–H</td><td>1.15</td></tr>
+          <tr><td>C–O</td><td>1.43</td></tr>
+          <tr><td>C–N</td><td>1.47</td></tr>
+          <tr><td>C–Pd / C–Rh / C–Pt / C–Ir</td><td>2.65</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Internal vs. border carbons</h3>
+      <p>A two-step expansion decides which carbons are chemically "interior" vs. "edge" atoms of the quantum dot — this feeds directly into node feature #3 (see <a href="#node-features">Node Features</a>):</p>
+      <ol>
+        <li>A carbon is marked <code>border</code> if it has fewer than 3 carbon neighbors, or is bonded to a hydrogen.</li>
+        <li>The border flag is then expanded to any carbon <em>adjacent</em> to a border atom (<code>expanded_border</code>).</li>
+      </ol>
+
+      <h3>Placing the metal</h3>
+      <p>The metal atom is placed directly above the site's (x, y) position, at a fixed height above the mean carbon plane: <code>z_metal = z_graphene + z_offset</code>, where <code>z_offset</code> comes from the metal's JSON file (default 2.0 Å). This is a rigid vertical placement — there is no geometry relaxation/optimization step.</p>
+
+      <div class="note">
+        <strong>Output naming.</strong> Each site graph is saved as <code>&lt;sid&gt;_&lt;metal&gt;_&lt;site_label&gt;.pt</code> inside <code>GRAPHS_DIR</code>, e.g. <code>pah_4_0_Pd_top_C12.pt</code>. A failure building one site is caught, logged, and skipped — it does not abort the rest of the batch.
+      </div>
+    </section>
+
+    <!-- ============ NODE FEATURES ============ -->
+    <section id="node-features">
+      <h2><span class="tag" style="background:var(--mint-dark)">Data</span>Node Features</h2>
+      <p>Every node (atom) in a graph — the metal atom and every graphene carbon — carries the same 7-dimensional feature vector:</p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 620 440" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="110" cy="220" r="55" fill="#d8c9f2" stroke="#8f6fc9" stroke-width="2.5"/>
+          <text x="110" y="216" text-anchor="middle" font-size="13" font-weight="700" fill="#4a2f80">node i</text>
+          <text x="110" y="234" text-anchor="middle" font-size="10.5" fill="#4a2f80">(atom)</text>
+
+          <g stroke="#8f6fc9" stroke-width="1.4" fill="none">
+            <path d="M137.5,172.4 L210,85"/>
+            <path d="M152.1,184.7 L210,130"/>
+            <path d="M161.7,201.2 L210,175"/>
+            <path d="M165,220 L210,220"/>
+            <path d="M161.7,238.8 L210,265"/>
+            <path d="M152.1,255.3 L210,310"/>
+            <path d="M137.5,267.6 L210,355"/>
+          </g>
+          <g fill="#8f6fc9">
+            <circle cx="210" cy="85" r="3.5"/>
+            <circle cx="210" cy="130" r="3.5"/>
+            <circle cx="210" cy="175" r="3.5"/>
+            <circle cx="210" cy="220" r="3.5"/>
+            <circle cx="210" cy="265" r="3.5"/>
+            <circle cx="210" cy="310" r="3.5"/>
+            <circle cx="210" cy="355" r="3.5"/>
+          </g>
+
+          <g font-size="13" fill="#3a3548">
+            <text x="222" y="82">[0] log(Z) — log of atomic number</text>
+            <text x="222" y="127">[1] Electron affinity (eV)</text>
+            <text x="222" y="172">[2] Internal (0) / border (1) indicator</text>
+            <text x="222" y="217">[3] Bonded-to-H indicator (0/1)</text>
+            <text x="222" y="262">[4] Periodic table group</text>
+            <text x="222" y="307">[5] Periodic table period</text>
+            <text x="222" y="352">[6] 1 / (1 + distance² to metal)</text>
+          </g>
+        </svg>
+      </div>
+
+      <table>
+        <thead><tr><th>#</th><th>Feature</th><th>Description</th><th>Values / calculation</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>log(Z)</td><td>Logarithm of the atomic number</td><td>log(Z)</td></tr>
+          <tr><td>1</td><td>Electron affinity</td><td>Electron affinity of the atom</td><td>eV</td></tr>
+          <tr><td>2</td><td>Internal / border</td><td>Interior vs. edge position within the GQD</td><td>0 = internal, 1 = edge</td></tr>
+          <tr><td>3</td><td>H-connectivity</td><td>Whether the atom is bonded to hydrogen</td><td>0 = no, 1 = yes</td></tr>
+          <tr><td>4</td><td>Group</td><td>Periodic table group</td><td>integer</td></tr>
+          <tr><td>5</td><td>Period</td><td>Periodic table period</td><td>integer</td></tr>
+          <tr><td>6</td><td>Distance to metal</td><td>Spatial proximity to the adsorbed metal atom</td><td>1 / (1 + [(x−x<sub>M</sub>)² + (y−y<sub>M</sub>)² + (z−z<sub>M</sub>)²])</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <strong>Carbon uses fixed constants.</strong> For every graphene carbon, features 1/4/5 are hardcoded (not looked up dynamically): electron affinity ≈ <code>1.2644</code>, group <code>14.0</code>, period <code>2.0</code>. Only the metal node's values come from <code>metals/*.json</code>.
+      </div>
+    </section>
+
+    <!-- ============ STEP 2 ============ -->
+    <section id="step2">
+      <h2><span class="tag" style="background:var(--peach-dark)">Pipeline · Step 2</span>Prediction — <code>predict_energies.py</code></h2>
+      <p>Loads every <code>.pt</code> graph in <code>GRAPHS_DIR</code>, runs the trained GCN regressor, and writes one predicted adsorption energy per graph.</p>
+
+      <ol class="steps">
+        <li>Loads the checkpoint (<code>CHECKPOINT_PATH</code>), which bundles the trained weights <em>and</em> the exact normalization statistics used during training: <code>model_state</code>, <code>mean</code>, <code>std</code>, <code>features</code> (which feature columns were normalized), and the training <code>seed</code>.</li>
+        <li>Rebuilds the same <code>GCNRegressor(in_channels=7, hidden_channels=64)</code> used at training time and loads the saved weights.</li>
+        <li>Loads all graphs via <code>GraphDataset</code> and batches them (<code>batch_size=8</code>, no shuffling — order is preserved so filenames line up with predictions).</li>
+        <li>Applies the <strong>same</strong> z-score normalization used during training — <code>(x[:, features] - mean) / std</code> — before the forward pass.</li>
+        <li>Runs inference under <code>torch.no_grad()</code> and writes <code>predictions.csv</code> with columns <code>file, Eads_pred</code> (eV).</li>
+      </ol>
+
+      <div class="note warn">
+        <strong>Why normalization must match exactly.</strong> If you swap in a different checkpoint, its bundled <code>mean</code>/<code>std</code> travel with it — inference always re-uses the <em>training-set</em> statistics, never re-computed from the new data, otherwise predictions would be systematically biased.
+      </div>
+    </section>
+
+    <!-- ============ STEP 3 ============ -->
+    <section id="step3">
+      <h2><span class="tag" style="background:var(--pink-dark)">Pipeline · Step 3</span>Energy Map — <code>plot_map_eads.py</code></h2>
+      <p>Joins each graph's predicted energy back to its spatial location and renders a 2D adsorption energy map.</p>
+      <ul>
+        <li>Reads <code>predictions.csv</code> and matches each row to its source <code>.pt</code> file by ID (filename minus extension).</li>
+        <li>The plotted (x, y) position is taken from <strong>node 0 of the graph — the metal atom</strong> — since the metal always sits directly above the adsorption site.</li>
+        <li>Produces a scatter plot colored by <code>Eads_pred</code> (default matplotlib colormap, with a colorbar labeled <code>E<sub>GNN</sub> (eV)</code>), axis ticks hidden, aspect ratio locked to 1:1 so the GQD shape isn't distorted.</li>
+        <li>Saves both <code>energy_map.png</code> and <code>energy_map.pdf</code> to <code>ENERGY_MAPS_DIR</code>.</li>
+      </ul>
+      <div class="note">
+        <strong>Note.</strong> The graph's <code>site_type</code> (top/bridge/hollow) is read but currently <em>not</em> used to vary marker shape/style in the plot — all points are plotted as uniform circles, differentiated only by color (energy value).
+      </div>
+    </section>
+
+    <!-- ============ METALS ============ -->
+    <section id="metals">
+      <h2><span class="tag" style="background:var(--blue-dark)">Data</span>Metal Properties — <code>metals/*.json</code></h2>
+      <p>Each bundled JSON file supplies the physical constants used to build the metal node's feature vector:</p>
+      <pre><code>{
+  <span class="accent">"symbol"</span>:   <span class="accent">"Pd"</span>,
+  <span class="accent">"Z"</span>:        46,
+  <span class="accent">"AE"</span>:       0.5596,
+  <span class="accent">"group"</span>:    10,
+  <span class="accent">"period"</span>:   5,
+  <span class="accent">"z_offset"</span>: 2.0
+}</code></pre>
+
+      <table>
+        <thead><tr><th>Metal</th><th>Z</th><th>AE (eV)</th><th>Group</th><th>Period</th><th>z_offset (Å)</th></tr></thead>
+        <tbody>
+          <tr><td>Pd</td><td>46</td><td>0.5596</td><td>10</td><td>5</td><td>2.0</td></tr>
+          <tr><td>Pt</td><td>78</td><td>2.1276</td><td>10</td><td>6</td><td>2.0</td></tr>
+          <tr><td>Rh</td><td>45</td><td>1.1369</td><td>9</td><td>5</td><td>2.0</td></tr>
+          <tr><td>Ir</td><td>77</td><td>1.564</td><td>9</td><td>6</td><td>2.0</td></tr>
+        </tbody>
+      </table>
+      <p><code>z_offset</code> defaults to 2.0 Å if omitted from the JSON — it is the only field that could plausibly be tuned per metal (e.g. to reflect a metal-specific equilibrium binding height), though all four bundled files currently use the same value.</p>
+    </section>
+
+    <!-- ============ ARCHITECTURE ============ -->
+    <section id="architecture">
+      <h2><span class="tag" style="background:var(--lavender-dark)">Model</span>GNN Architecture</h2>
+      <p>The regressor, <code>GCNRegressor</code> (in <code>scripts/train/gnn.py</code>), is a compact 3-layer Graph Convolutional Network with a max-pooling readout and a small MLP head:</p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 640 900" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow2" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+              <path d="M0,0 L10,5 L0,10 Z" fill="#8f6fc9"/>
+            </marker>
+          </defs>
+          <!-- box helper: x=40 w=560 -->
+          <g font-size="14">
+            <rect x="40" y="10" width="560" height="66" rx="14" fill="#b7dcec"/>
+            <text x="320" y="36" text-anchor="middle" font-weight="700" fill="#204a5c">Input graph</text>
+            <text x="320" y="56" text-anchor="middle" font-size="12" fill="#204a5c">x: [N+1, 7] node features · edge_index: [2, E]</text>
+          </g>
+          <line x1="320" y1="76" x2="320" y2="108" stroke="#8f6fc9" stroke-width="2.5" marker-end="url(#arrow2)"/>
+
+          <g font-size="14">
+            <rect x="40" y="108" width="560" height="66" rx="14" fill="#d8c9f2"/>
+            <text x="320" y="134" text-anchor="middle" font-weight="700" fill="#4a2f80">GCNConv(7 → 64)</text>
+            <text x="320" y="154" text-anchor="middle" font-size="12" fill="#4a2f80">+ ReLU</text>
+          </g>
+          <line x1="320" y1="174" x2="320" y2="206" stroke="#8f6fc9" stroke-width="2.5" marker-end="url(#arrow2)"/>
+
+          <g font-size="14">
+            <rect x="40" y="206" width="560" height="66" rx="14" fill="#d8c9f2"/>
+            <text x="320" y="232" text-anchor="middle" font-weight="700" fill="#4a2f80">GCNConv(64 → 64)</text>
+            <text x="320" y="252" text-anchor="middle" font-size="12" fill="#4a2f80">+ ReLU</text>
+          </g>
+          <line x1="320" y1="272" x2="320" y2="304" stroke="#8f6fc9" stroke-width="2.5" marker-end="url(#arrow2)"/>
+
+          <g font-size="14">
+            <rect x="40" y="304" width="560" height="66" rx="14" fill="#d8c9f2"/>
+            <text x="320" y="330" text-anchor="middle" font-weight="700" fill="#4a2f80">GCNConv(64 → 64)</text>
+            <text x="320" y="350" text-anchor="middle" font-size="12" fill="#4a2f80">no activation</text>
+          </g>
+          <line x1="320" y1="370" x2="320" y2="402" stroke="#8f6fc9" stroke-width="2.5" marker-end="url(#arrow2)"/>
+
+          <g font-size="14">
+            <rect x="40" y="402" width="560" height="66" rx="14" fill="#bfe9da"/>
+            <text x="320" y="428" text-anchor="middle" font-weight="700" fill="#215c49">Global Max Pool</text>
+            <text x="320" y="448" text-anchor="middle" font-size="12" fill="#215c49">node-level → graph-level (batch-aware)</text>
+          </g>
+          <line x1="320" y1="468" x2="320" y2="500" stroke="#8f6fc9" stroke-width="2.5" marker-end="url(#arrow2)"/>
+
+          <g font-size="14">
+            <rect x="40" y="500" width="560" height="66" rx="14" fill="#f6dcc0"/>
+            <text x="320" y="526" text-anchor="middle" font-weight="700" fill="#7a4713">Linear(64 → 64)</text>
+            <text x="320" y="546" text-anchor="middle" font-size="12" fill="#7a4713">+ ReLU</text>
+          </g>
+          <line x1="320" y1="566" x2="320" y2="598" stroke="#8f6fc9" stroke-width="2.5" marker-end="url(#arrow2)"/>
+
+          <g font-size="14">
+            <rect x="40" y="598" width="560" height="66" rx="14" fill="#f6dcc0"/>
+            <text x="320" y="624" text-anchor="middle" font-weight="700" fill="#7a4713">Linear(64 → 1)</text>
+            <text x="320" y="644" text-anchor="middle" font-size="12" fill="#7a4713">regressor head</text>
+          </g>
+          <line x1="320" y1="664" x2="320" y2="696" stroke="#8f6fc9" stroke-width="2.5" marker-end="url(#arrow2)"/>
+
+          <g font-size="14">
+            <rect x="140" y="696" width="360" height="66" rx="14" fill="#f4cbda"/>
+            <text x="320" y="722" text-anchor="middle" font-weight="700" fill="#7a2d4d">Ê_ads</text>
+            <text x="320" y="742" text-anchor="middle" font-size="12" fill="#7a2d4d">scalar prediction per graph (eV)</text>
+          </g>
+        </svg>
+      </div>
+
+      <pre><code><span class="comment">class</span> <span class="accent">GCNRegressor</span>(torch.nn.Module):
+    <span class="comment">def</span> __init__(self, in_channels, hidden_channels):
+        self.conv1 = GCNConv(in_channels, hidden_channels)
+        self.conv2 = GCNConv(hidden_channels, hidden_channels)
+        self.conv3 = GCNConv(hidden_channels, hidden_channels)
+        self.regressor = nn.Sequential(
+            nn.Linear(hidden_channels, hidden_channels),
+            nn.ReLU(),
+            nn.Linear(hidden_channels, 1)
+        )
+
+    <span class="comment">def</span> forward(self, x, edge_index, batch):
+        x = F.relu(self.conv1(x, edge_index))
+        x = F.relu(self.conv2(x, edge_index))
+        x = self.conv3(x, edge_index)          <span class="comment"># no activation here</span>
+        x = global_max_pool(x, batch)          <span class="comment"># node → graph level</span>
+        <span class="comment">return</span> self.regressor(x).view(-1)      <span class="comment"># (batch,)</span></code></pre>
+
+      <p>Instantiated with <code>in_channels=7</code> (matching the node feature schema) and <code>hidden_channels=64</code>. There is no dropout anywhere in the model; pooling is <strong>max</strong>, not mean/sum — the model reads off the most "extreme" activated feature per graph rather than averaging.</p>
+    </section>
+
+    <!-- ============ TRAINING ============ -->
+    <section id="training">
+      <h2><span class="tag" style="background:var(--mint-dark)">Model</span>Training Pipeline — <code>scripts/train/</code></h2>
+      <p>Retraining is optional — the repo ships a trained checkpoint (<code>GQD-AdsNet_model.pth</code>). To reproduce it from scratch:</p>
+      <pre><code>python scripts/train/main.py</code></pre>
+      <p>This pipeline is fully self-contained: it does <strong>not</strong> read the root <code>config.py</code> — all paths and hyperparameters are hardcoded in <code>scripts/train/main.py</code>, which reads every <code>.pt</code> file directly from the repo's <code>data/</code> folder.</p>
+
+      <figure>
+        <img src="../figures/architecture.svg" alt="Network architecture figure">
+        <figcaption>Architecture figure from the paper / README.</figcaption>
+      </figure>
+
+      <h3>Modules</h3>
+      <table>
+        <thead><tr><th>File</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td><code>GraphDataset.py</code></td><td>PyG <code>Dataset</code> that lazily loads every <code>.pt</code> file in a directory; tags each graph with <code>filename</code> and, by scanning the filename for a known metal symbol, with <code>metal</code>.</td></tr>
+          <tr><td><code>gnn.py</code></td><td>Defines <code>GCNRegressor</code> (see <a href="#architecture">GNN Architecture</a>).</td></tr>
+          <tr><td><code>train_validate.py</code></td><td>One training epoch / one validation epoch: forward pass, NaN-batch skipping, gradient clipping (<code>max_norm=1.0</code>), optimizer step.</td></tr>
+          <tr><td><code>evaluate.py</code></td><td>Computes RMSE / MAE / R² (global and per-metal), produces the test-set parity plot and per-metal parity grids.</td></tr>
+          <tr><td><code>plots.py</code></td><td>Loss-curve plotting (<code>losses.pdf</code>) and a reusable single-panel parity-plot helper.</td></tr>
+          <tr><td><code>main.py</code></td><td>Orchestrates the full run: load → clean → split → normalize → train (early stopping) → evaluate → plot → save checkpoint.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Hyperparameters</h3>
+      <table>
+        <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>GNN layers</td><td>3 × <code>GCNConv</code>, hidden width 64</td></tr>
+          <tr><td>Activation</td><td>ReLU after layers 1 and 2 (none after layer 3)</td></tr>
+          <tr><td>Pooling</td><td>global max pool</td></tr>
+          <tr><td>Regressor head</td><td>Linear(64→64) → ReLU → Linear(64→1)</td></tr>
+          <tr><td>Dropout</td><td>none</td></tr>
+          <tr><td>Loss</td><td>MSELoss</td></tr>
+          <tr><td>Optimizer</td><td>Adam, lr = 1e-3, weight_decay = 1e-4</td></tr>
+          <tr><td>Gradient clipping</td><td>max_norm = 1.0</td></tr>
+          <tr><td>Batch size</td><td>8</td></tr>
+          <tr><td>Max epochs / patience</td><td>500 / early stop after 100 epochs without val-loss improvement</td></tr>
+          <tr><td>Train / val / test split</td><td>70% / 20% / 10%, <strong>stratified by metal</strong> (each metal proportionally represented in all 3 splits)</td></tr>
+          <tr><td>Feature normalization</td><td>z-score on features [0,1,4,5,6] (log Z, AE, group, period, inverse-distance); stats computed on the <strong>train split only</strong>, then applied to val/test</td></tr>
+          <tr><td>Seed</td><td>18 (fixed for reproducibility, incl. deterministic cuDNN)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Checkpoint contents</h3>
+      <pre><code>torch.save({
+    <span class="accent">"model_state"</span>: best_model_state,
+    <span class="accent">"mean"</span>:        mean,
+    <span class="accent">"std"</span>:         std,
+    <span class="accent">"features"</span>:    features_to_normalize,
+    <span class="accent">"seed"</span>:         seed,
+}, <span class="accent">"GQD-AdsNet_model.pth"</span>)</code></pre>
+      <p>The checkpoint bundles the training-time normalization statistics alongside the weights — this is what lets <code>predict_energies.py</code> normalize new graphs consistently at inference time (see <a href="#step2">Step 2</a>).</p>
+
+      <h3>Files written by a training run (to the current working directory)</h3>
+      <div class="pill-row">
+        <span class="pill">GQD-AdsNet_model.pth</span>
+        <span class="pill lav">losses.pdf</span>
+        <span class="pill mint">parity_by_metal.pdf / .png</span>
+        <span class="pill peach">test.png</span>
+        <span class="pill pink">error_distribution.pdf</span>
+      </div>
+    </section>
+
+    <!-- ============ STRUCTURE GENERATOR ============ -->
+    <section id="structure-generator">
+      <h2><span class="tag" style="background:var(--peach-dark)">Optional</span>GQD Structure Generator</h2>
+      <p><code>scripts/generate_GQD_structures.py</code> is an optional helper — not required for prediction — that generates brand-new GQD structures (as CONTCAR files) from scratch, ready to feed into <a href="#step1">Step 1</a>.</p>
+      <ul>
+        <li>Enumerates every geometrically distinct polyhex (fused-hexagon) shape with <code>N</code> rings via breadth-first growth on a hexagonal grid, de-duplicated using a 12-fold (D6) symmetry canonical form.</li>
+        <li>Scores each shape by compactness (favoring "chunky" over linear, acene-like shapes) so the most graphene-dot-like structures can be prioritized.</li>
+        <li>Builds planar Cartesian coordinates for all carbons, then saturates any under-coordinated (edge) carbon with a hydrogen atom.</li>
+        <li>Writes each shape as <code>&lt;OUTDIR&gt;/pah_&lt;N&gt;_&lt;i&gt;.CONTCAR</code>.</li>
+      </ul>
+      <pre><code>python scripts/generate_GQD_structures.py</code></pre>
+      <p>Controlled by <code>N</code> (ring count, default 4) and <code>OUTDIR</code> (default <code>GQD_structures</code>) in <code>config.py</code>.</p>
+    </section>
+
+    <!-- ============ DATA FOLDER ============ -->
+    <section id="data-folder">
+      <h2><span class="tag" style="background:var(--blue-dark)">Data</span>Data Folder — <code>data/</code></h2>
+      <p>Contains ~490 pre-built <code>.pt</code> graphs — the DFT-labeled ground-truth dataset consumed by <code>scripts/train/main.py</code>. Not required for pure inference (only for retraining).</p>
+      <p>Naming pattern: <code>&lt;Metal&gt;_&lt;RowsxCols&gt;&lt;ShapeCode&gt;_&lt;siteID&gt;.pt</code>, e.g. <code>Ir_3x3RQD_HA.pt</code> — metal (<code>Pd</code>/<code>Pt</code>/<code>Rh</code>/<code>Ir</code>), a GQD size/shape code (<code>HQD</code>, <code>RQD</code>, <code>TQD</code> — hexagonal / rhombic / triangular quantum dot families of varying size), and a per-site identifier assigned during the original DFT dataset construction.</p>
+      <div class="pill-row">
+        <span class="pill">2×2 / 3×3 / 3×4 / 5×5</span>
+        <span class="pill lav">HQD · RQD · TQD shapes</span>
+        <span class="pill mint">Pd · Pt · Rh · Ir</span>
+      </div>
+      <p>Each graph already contains the DFT target energy as <code>data.y</code>, consumed by <code>GraphDataset</code>/<code>main.py</code> during supervised training.</p>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section id="results">
+      <h2><span class="tag" style="background:var(--mint-dark)">Benchmark</span>Results &amp; Metrics</h2>
+      <p>Final test-set metrics from the training pipeline, computed in <code>evaluate.py</code>:</p>
+      <div class="grid cols-3">
+        <div class="card soft" style="text-align:center">
+          <div style="font-size:2rem;font-weight:700;color:var(--lavender-dark)">0.906</div>
+          <div style="color:var(--text-soft)">R²</div>
+        </div>
+        <div class="card soft" style="text-align:center">
+          <div style="font-size:2rem;font-weight:700;color:var(--blue-dark)">0.134 eV</div>
+          <div style="color:var(--text-soft)">RMSE</div>
+        </div>
+        <div class="card soft" style="text-align:center">
+          <div style="font-size:2rem;font-weight:700;color:var(--mint-dark)">0.101 eV</div>
+          <div style="color:var(--text-soft)">MAE</div>
+        </div>
+      </div>
+      <p>Metrics are also broken down per metal species (<code>parity_by_metal</code> in <code>evaluate.py</code>), letting you check whether accuracy is uniform across Pd/Pt/Rh/Ir or skewed toward the metals with more training examples.</p>
+    </section>
+
+    <!-- ============ TECHNICAL NOTES ============ -->
+    <section id="technical-notes">
+      <h2><span class="tag" style="background:var(--peach-dark)">Internals</span>Technical Notes / Known Limitations</h2>
+      <p>A few implementation quirks worth knowing before you modify the code:</p>
+
+      <div class="note warn">
+        <strong>1. Only the test-set parity plot survives.</strong> <code>main.py</code> calls <code>parity_by_metal(...)</code> three times — once each for train, val, and test — but every call writes to the same filenames (<code>parity_by_metal.pdf</code>/<code>.png</code>). Only the <em>last</em> call (test set) ends up persisted on disk; the train/val versions are silently overwritten.
+      </div>
+      <div class="note warn">
+        <strong>2. Compactness filtering is a no-op by default.</strong> <code>generate_all(n, outdir, compact=True, frac=0.3)</code> would normally keep only the top 30% most "compact" (non-linear) shapes. But the script's own entry point calls it with <code>frac=1</code>, which overrides that default — so running <code>scripts/generate_GQD_structures.py</code> as-is currently keeps <strong>100%</strong> of enumerated shapes, despite <code>compact=True</code>.
+      </div>
+      <div class="note warn">
+        <strong>3. Empty graph directories crash Step 2.</strong> If <code>GRAPHS_DIR</code> contains zero <code>.pt</code> files (e.g. Step 1 silently produced nothing), <code>predict_energies.py</code> will raise on <code>torch.cat([])</code> over an empty predictions list. Always confirm Step 1 produced at least one graph before running Step 2.
+      </div>
+    </section>
+
+    <!-- ============ TROUBLESHOOTING ============ -->
+    <section id="troubleshooting">
+      <h2><span class="tag" style="background:var(--lavender-dark)">Help</span>Troubleshooting / FAQ</h2>
+      <dl class="faq">
+        <dt>My graph has the wrong number of node features.</dt>
+        <dd>The model expects exactly 7 features per node, in the exact order in <a href="#node-features">Node Features</a>. Custom-built <code>.pt</code> files that don't follow this schema will fail or silently mispredict.</dd>
+
+        <dt>"PREDICTIONS_CSV is not set" / falsy error.</dt>
+        <dd>This means <code>STRUCTURE_FILE</code> (or <code>OUTPUT_DIR</code>, if using <code>config_from_pt_files.py</code>) wasn't set in <code>config.py</code>, so the derived path couldn't be computed. Double-check your config template.</dd>
+
+        <dt>Predictions look wrong for a specific metal.</dt>
+        <dd>Make sure <code>METAL_JSON</code> matches the metal actually used to build the graphs in <code>GRAPHS_DIR</code> — the metal's physical constants are baked into the graph at generation time (Step 1), not re-read at prediction time.</dd>
+
+        <dt><code>predict_energies.py</code> crashes with a concatenation error.</dt>
+        <dd>See <a href="#technical-notes">Technical Notes</a> #3 — your <code>GRAPHS_DIR</code> is probably empty.</dd>
+
+        <dt>Do I need a GPU?</dt>
+        <dd>No — both scripts auto-detect CUDA and fall back to CPU. Inference on a handful of small graphs is fast either way; only full retraining benefits meaningfully from a GPU.</dd>
+      </dl>
+    </section>
+
+    <!-- ============ GLOSSARY ============ -->
+    <section id="glossary">
+      <h2><span class="tag" style="background:var(--mint-dark)">Reference</span>Glossary</h2>
+      <dl class="glossary">
+        <dt>GQD (Graphene Quantum Dot)</dt>
+        <dd>A nanometer-scale fragment of graphene (a fused-hexagon carbon sheet, edges typically saturated with hydrogen) — the "substrate" onto which a metal atom adsorbs.</dd>
+
+        <dt>DFT (Density Functional Theory)</dt>
+        <dd>A quantum-chemistry method used to compute the ground-truth adsorption energies this model is trained to reproduce — accurate but computationally expensive.</dd>
+
+        <dt>Adsorption energy (E<sub>ads</sub>)</dt>
+        <dd>The energy released (or required) when a metal atom binds to a site on the GQD; more negative generally means a stronger, more favorable bond.</dd>
+
+        <dt>Top / Bridge / Hollow sites</dt>
+        <dd>The three canonical high-symmetry adsorption geometries: directly over one atom, over the midpoint of a bond, or over the center of a ring.</dd>
+
+        <dt>PyG <code>Data</code> object</dt>
+        <dd>PyTorch Geometric's container for one graph: node features (<code>x</code>), connectivity (<code>edge_index</code>), optional target (<code>y</code>), and any custom attributes (here, <code>filename</code>, <code>metal</code>, <code>site_type</code>).</dd>
+
+        <dt>Checkpoint</dt>
+        <dd>The saved <code>.pth</code> file bundling trained model weights plus the exact normalization statistics needed to reproduce predictions consistently.</dd>
+
+        <dt>Z-score normalization</dt>
+        <dd>Rescaling a feature as <code>(x − mean) / std</code> so it has zero mean and unit variance — statistics here are fixed from the training set and reused at inference.</dd>
+
+        <dt>R² / RMSE / MAE</dt>
+        <dd>Standard regression metrics: R² (fraction of variance explained, closer to 1 is better), RMSE (root-mean-square error), MAE (mean absolute error) — both in eV for this model.</dd>
+      </dl>
+    </section>
+
+    <!-- ============ CITATION ============ -->
+    <section id="citation">
+      <h2><span class="tag" style="background:var(--blue-dark)">Legal</span>Citation &amp; License</h2>
+      <div class="card">
+        <h3 style="margin-top:0">Citation</h3>
+        <p>This work is currently under review. Citation information will be added upon publication.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">License</h3>
+        <p>This project is licensed under the <strong>MIT License</strong> — see <code>LICENSE</code> in the project root for details.</p>
+      </div>
+    </section>
+
+    <footer>GQD-AdsNet — Manual generated as a companion to README.md</footer>
+  </main>
+</div>
+
+<a href="#overview" class="backtop" aria-label="Back to top">&#8593;</a>
+
+<script>
+  // mobile sidebar toggle
+  const sidebar = document.getElementById('sidebar');
+  const menuBtn = document.getElementById('menuBtn');
+  menuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+  document.querySelectorAll('#toc a').forEach(a => {
+    a.addEventListener('click', () => sidebar.classList.remove('open'));
+  });
+
+  // scroll-spy
+  const links = Array.from(document.querySelectorAll('#toc a'));
+  const sections = links
+    .map(a => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+
+  const byId = {};
+  links.forEach(a => { byId[a.getAttribute('href').slice(1)] = a; });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = byId[entry.target.id];
+      if (!link) return;
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
